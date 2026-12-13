@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gam Gam – Backgammon · Family & Friends</title>
+<meta name="description" content="Backgammon with family & friends. Fair dice. No ads. No coins. Free on iPhone & Android.">
+<meta property="og:title" content="Gam Gam – Backgammon">
+<meta property="og:description" content="Fair dice. No ads. No coins. Free on iPhone & Android.">
+<meta property="og:image" content="https://arinaroiter.github.io/gamgam/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #f5ead8;
+    background: radial-gradient(circle at 50% 30%, #6a1a12 0%, #3a0d0a 60%, #240806 100%);
+    padding: 32px 20px;
+  }
+  .icon { width: 132px; height: 132px; border-radius: 28px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  h1 { font-size: 44px; margin: 18px 0 4px; font-weight: 900; }
+  .sub { font-size: 18px; opacity: .85; margin: 0 0 18px; }
+  .slogan { font-size: 20px; font-weight: 700; color: #f0901f; margin: 0 0 22px; }
+  .free { display: inline-block; background: #f0901f; color: #2a0b06; font-weight: 800;
+          padding: 10px 22px; border-radius: 30px; margin-bottom: 26px; }
+  .badges { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .badges img { height: 56px; }
+  .note { font-size: 14px; opacity: .7; margin-top: 22px; min-height: 1em; }
+  .legal { font-size: 11px; opacity: .55; margin-top: 40px; max-width: 520px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <img class="icon" src="icon.png" alt="Gam Gam icon">
+  <h1>Gam Gam</h1>
+  <p class="sub">Backgammon · Family &amp; Friends</p>
+  <p class="slogan">Fair dice. No ads. No coins.</p>
+  <div class="free">Free on iPhone &amp; Android</div>
+  <div class="badges">
+    <a id="apple" href="https://apps.apple.com/app/id6822952835">
+      <img src="badge-apple.svg" alt="Download on the App Store">
+    </a>
+    <a id="google" href="https://play.google.com/store/apps/details?id=com.arinaroiter.backgammon">
+      <img src="badge-google.png" alt="Get it on Google Play">
+    </a>
+  </div>
+  <p class="note" id="note"></p>
+  <p class="legal">
+    Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc.<br>
+    Google Play and the Google Play logo are trademarks of Google LLC.
+  </p>
+<script>
+  // Open the right store automatically on phones; add ?stay to the URL to see the page without redirecting.
+  (function () {
+    if (location.search.indexOf("stay") !== -1) return;
+    var ua = navigator.userAgent || "";
+    var isAndroid = /android/i.test(ua);
+    var isIOS = /iphone|ipad|ipod/i.test(ua) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var target = isAndroid ? document.getElementById("google").href
+               : isIOS ? document.getElementById("apple").href : null;
+    if (target) {
+      document.getElementById("note").textContent = "Opening the store…";
+      setTimeout(function () { location.replace(target); }, 400);
+    }
+  })();
+</script>
+</body>
+</html>
