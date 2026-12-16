@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join my Gam Gam game – Backgammon</title>
+<meta name="description" content="You're invited to a backgammon game on Gam Gam. Fair Dice. No Ads. No Coins.">
+<meta property="og:title" content="Join my Gam Gam game 🎲">
+<meta property="og:description" content="You're invited to a backgammon game. Free on iPhone & Android.">
+<meta property="og:image" content="https://arinaroiter.github.io/gamgam/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #f5ead8;
+    background: radial-gradient(circle at 50% 30%, #6a1a12 0%, #3a0d0a 60%, #240806 100%);
+    padding: 32px 20px;
+  }
+  .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  h1 { font-size: 28px; margin: 14px 0 6px; font-weight: 900; }
+  .sub { font-size: 16px; opacity: .85; margin: 0 0 18px; }
+  .room { background: rgba(0,0,0,.25); border: 1.5px solid #f0901f; border-radius: 16px;
+          padding: 14px 26px; margin: 0 0 20px; }
+  .room-label { font-size: 13px; opacity: .75; }
+  .room-code { font-size: 38px; font-weight: 900; letter-spacing: 6px; margin: 2px 0 6px; }
+  .copy { background: none; border: 1px solid rgba(240,144,31,.7); color: #f5ead8; border-radius: 20px;
+          padding: 6px 16px; font-size: 14px; cursor: pointer; }
+  .open { display: inline-block; background: #f0901f; color: #2a0b06; font-weight: 800; font-size: 17px;
+          padding: 13px 28px; border-radius: 30px; text-decoration: none; margin-bottom: 8px; }
+  .hint { font-size: 14px; opacity: .8; margin: 6px 0 22px; line-height: 1.45; max-width: 340px; }
+  .step { font-size: 15px; font-weight: 700; margin: 0 0 12px; }
+  .badges { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .badges img { height: 56px; }
+  .after { font-size: 14px; opacity: .8; margin-top: 16px; line-height: 1.45; max-width: 340px; }
+  .missing { font-size: 16px; opacity: .9; margin: 10px 0 22px; max-width: 340px; line-height: 1.45; }
+  .legal { font-size: 11px; opacity: .55; margin-top: 36px; max-width: 520px; line-height: 1.5; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <img class="icon" src="icon.png" alt="Gam Gam icon">
+  <h1>You're invited to a Gam Gam game! 🎲</h1>
+  <p class="sub">Backgammon · Family &amp; Friends</p>
+
+  <!-- With a room code in the link -->
+  <div id="withRoom" class="hidden">
+    <div class="room">
+      <div class="room-label">Room</div>
+      <div class="room-code" id="code"></div>
+      <button class="copy" id="copy" type="button">Copy code</button>
+    </div>
+
+    <a class="open" id="open" href="#">Open in Gam Gam</a>
+    <p class="hint">Have the app? Tap <b>Open in Gam Gam</b> to join the game.</p>
+
+    <p class="step">New to Gam Gam? Get it free:</p>
+  </div>
+
+  <!-- A link without a (valid) room code -->
+  <p class="missing hidden" id="noRoom">
+    This invite has no room code. Ask your friend to send the invite again,
+    or get Gam Gam and play together:
+  </p>
+
+  <div class="badges">
+    <a id="apple" href="https://apps.apple.com/app/id6822952835">
+      <img src="badge-apple.svg" alt="Download on the App Store">
+    </a>
+    <a id="google" href="https://play.google.com/store/apps/details?id=com.arinaroiter.backgammon">
+      <img src="badge-google.png" alt="Get it on Google Play">
+    </a>
+  </div>
+
+  <p class="after hidden" id="after">
+    After installing, <b>tap the invite link again</b>,<br>
+    or open Gam Gam → Play Online → Join → code <b id="code2"></b>.
+  </p>
+
+  <p class="legal">
+    Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc.<br>
+    Google Play and the Google Play logo are trademarks of Google LLC.
+  </p>
+<script>
+  // join?room=AB12 -- shows the room code, a button that opens the app on it
+  // (backgammon://join?room=AB12), and the store for this phone. Unlike the
+  // download page, it never jumps to the store by itself: the friend has to
+  // see the code first.
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var room = (params.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    var valid = room.length >= 4 && room.length <= 8;
+
+    if (valid) {
+      document.getElementById("withRoom").classList.remove("hidden");
+      document.getElementById("after").classList.remove("hidden");
+      document.getElementById("code").textContent = room;
+      document.getElementById("code2").textContent = room;
+      document.getElementById("open").href = "backgammon://join?room=" + encodeURIComponent(room);
+      document.title = "Join my Gam Gam game · Room " + room;
+
+      var copyBtn = document.getElementById("copy");
+      copyBtn.addEventListener("click", function () {
+        var done = function () { copyBtn.textContent = "Copied ✓"; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(room).then(done, function () { copyBtn.textContent = room; });
+        } else {
+          copyBtn.textContent = room;
+        }
+      });
+    } else {
+      document.getElementById("noRoom").classList.remove("hidden");
+    }
+
+    // On a phone, show only its own store.
+    var ua = navigator.userAgent || "";
+    var isAndroid = /android/i.test(ua);
+    var isIOS = /iphone|ipad|ipod/i.test(ua) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isAndroid) document.getElementById("apple").classList.add("hidden");
+    if (isIOS) document.getElementById("google").classList.add("hidden");
+  })();
+</script>
+</body>
+</html>
