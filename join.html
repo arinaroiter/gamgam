@@ -59,7 +59,7 @@
     </div>
 
     <a class="open" id="open" href="#">Open in Gam Gam</a>
-    <p class="hint">Have the app? Tap <b>Open in Gam Gam</b> to join the game.</p>
+    <p class="hint">Have the app? Tap <b>Open in Gam Gam</b> to join the game.<br>If it opens on the home screen, tap <b>Play Online → Join</b> and enter <b id="code3"></b>.</p>
 
     <p class="step">New to Gam Gam? Get it free:</p>
   </div>
@@ -94,7 +94,7 @@
   </p>
 <script>
   // join?room=AB12 -- shows the room code, a button that opens the app on it
-  // (backgammon://join?room=AB12), and the store for this phone. Unlike the
+  // (backgammon:///?joinRoom=AB12), and the store for this phone. Unlike the
   // download page, it never jumps to the store by itself: the friend has to
   // see the code first.
   (function () {
@@ -107,7 +107,10 @@
       document.getElementById("after").classList.remove("hidden");
       document.getElementById("code").textContent = room;
       document.getElementById("code2").textContent = room;
-      document.getElementById("open").href = "backgammon://join?room=" + encodeURIComponent(room);
+      // The home screen with the code (?joinRoom=): the new app joins the room
+      // by itself; an older one simply opens -- no error screen.
+      document.getElementById("open").href = "backgammon:///?joinRoom=" + encodeURIComponent(room);
+      document.getElementById("code3").textContent = room;
       document.title = "Join my Gam Gam game · Room " + room;
 
       var copyBtn = document.getElementById("copy");
