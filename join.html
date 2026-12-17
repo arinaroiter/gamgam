@@ -75,7 +75,10 @@
   .pro { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0 0; }
   .pro img { width: 40px; height: 40px; border-radius: 9px; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
   .pro span { font-size: 15px; font-weight: 700; color: #f5ead8; }
-  .pro b { color: #FFD23F; }
+  /* "PRO" as on the Pro logo: light gold letters on the green band. */
+  .pro b { display: inline-block; background: linear-gradient(#1c6b3e, #0f4a2a); color: #F3D88A;
+           font-weight: 900; letter-spacing: 1px; padding: 1px 8px 2px; border-radius: 6px;
+           border: 1px solid rgba(243,216,138,.35); }
   .slogan { margin: 6px 0 0; font-size: 19px; font-weight: 900; color: #FFD23F; letter-spacing: -.2px; line-height: 1.25; }
   .legal { font-size: 11px; opacity: .55; margin-top: 30px; max-width: 520px; line-height: 1.5; }
   .hidden { display: none !important; }
