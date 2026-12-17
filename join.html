@@ -36,7 +36,7 @@
   .choices { display: flex; gap: 10px; width: 100%; max-width: 760px; align-items: stretch; }
   .card { flex: 1 1 0; background: rgba(0,0,0,.22); border: 2px solid rgba(240,144,31,.55);
           border-radius: 18px; padding: 18px 16px 20px; display: flex; flex-direction: column; align-items: center; }
-  .card.new { border-color: #f0901f; background: rgba(240,144,31,.12); justify-content: center; }
+  .card.new { border-color: #f0901f; background: rgba(240,144,31,.12); }
   .card h2 { font-size: 21px; font-weight: 900; margin: 0 0 4px; color: #ffcf8a; }
   .card .lead { font-size: 15px; opacity: .85; margin: 0 0 14px; }
   .steps { text-align: left; margin: 0; padding: 0; list-style: none; width: 100%; max-width: 320px; }
@@ -47,6 +47,11 @@
      its own store anyway.) */
   .badges { display: flex; gap: 10px; flex-wrap: nowrap; justify-content: center; align-items: center; margin: 8px 0 2px; }
   .badges img { height: 44px; width: auto; display: block; }
+  /* The store buttons and "Open the game room" sit in slots of the same
+     height, so they line up across the two boxes. */
+  .slot { min-height: 58px; display: flex; align-items: center; justify-content: center; margin: 0 0 12px; }
+  .slot .badges { margin: 0; }
+  .slot .open { margin: 0; }
   .open { display: inline-block; background: #f0901f; color: #2a0b06; font-weight: 800; font-size: 18px;
           padding: 14px 30px; border-radius: 30px; text-decoration: none; margin: 4px 0 14px; }
   /* The flow arrow between the two sections: pointing right on a wide
@@ -65,6 +70,8 @@
   .have { display: none; color: #ffcf8a; font-size: 15px; text-decoration: none; margin: -8px 0 16px; }
   html { scroll-behavior: smooth; }
   .missing { font-size: 16px; opacity: .9; margin: 10px 0 18px; max-width: 360px; line-height: 1.45; }
+  /* The slogan in the first box, in the reel's yellow. */
+  .slogan { margin: 6px 0 0; font-size: 19px; font-weight: 900; color: #FFD23F; letter-spacing: -.2px; line-height: 1.25; }
   .legal { font-size: 11px; opacity: .55; margin-top: 30px; max-width: 520px; line-height: 1.5; }
   .hidden { display: none !important; }
 
@@ -99,11 +106,13 @@
       <!-- 1. Doesn't have the app yet -->
       <section class="card new">
         <h2>New to Gam Gam?</h2>
-        <p class="lead">Install it free:</p>
-        <div class="badges">
+        <p class="lead">Install it for FREE:</p>
+        <div class="slot"><div class="badges">
           <a id="google" href="https://play.google.com/store/apps/details?id=com.arinaroiter.backgammon"><img src="badge-google.png" alt="Get it on Google Play"></a>
           <a id="apple" href="https://apps.apple.com/app/id6822952835"><img src="badge-apple.svg" alt="Download on the App Store"></a>
-        </div>
+        </div></div>
+        <!-- What makes Gam Gam different: the slogan, as on the reel cover. -->
+        <p class="slogan">Fair Dice. No Ads. No Coins.</p>
       </section>
 
       <!-- The flow: from "new" to "installed", like an arrow in a diagram. -->
@@ -117,7 +126,7 @@
       <section class="card" id="installed">
         <h2>Already have Gam Gam?</h2>
         <p class="lead">Join the game room:</p>
-        <a class="open" id="open" href="#">Open the game room</a>
+        <div class="slot"><a class="open" id="open" href="#">Open the game room</a></div>
         <p class="or"><b>Didn't go straight into the game?</b> In Gam Gam, tap <b>Play Online</b> → <b>Join room</b> and enter <b id="code3"></b>.</p>
       </section>
     </div>
