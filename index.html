@@ -25,6 +25,11 @@
   .slogan { font-size: 18px; font-weight: 700; color: #f0901f; margin: 0 0 18px; }
   .free { display: inline-block; background: #f0901f; color: #2a0b06; font-weight: 800;
           padding: 10px 22px; border-radius: 30px; margin-bottom: 20px; }
+  /* Pro, as on the reel cover: the Pro logo and one line. */
+  .pro { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 22px; }
+  .pro img { width: 48px; height: 48px; border-radius: 11px; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
+  .pro span { font-size: 17px; font-weight: 700; color: #f5ead8; }
+  .pro b { color: #FFD23F; }
   .badges { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
   .badges img { height: 56px; }
   .note { font-size: 14px; opacity: .7; margin-top: 22px; min-height: 1em; }
@@ -37,12 +42,13 @@
   <p class="sub">Backgammon · Family &amp; Friends</p>
   <p class="slogan">Fair Dice. No Ads. No Coins.</p>
   <div class="free">Free on iPhone &amp; Android</div>
+  <div class="pro"><img src="pro-icon.png" alt="Gam Gam PRO"><span>Upgrade to <b>PRO</b> inside the app</span></div>
   <div class="badges">
-    <a id="apple" href="https://apps.apple.com/app/id6822952835">
-      <img src="badge-apple.svg" alt="Download on the App Store">
-    </a>
     <a id="google" href="https://play.google.com/store/apps/details?id=com.arinaroiter.backgammon">
       <img src="badge-google.png" alt="Get it on Google Play">
+    </a>
+    <a id="apple" href="https://apps.apple.com/app/id6822952835">
+      <img src="badge-apple.svg" alt="Download on the App Store">
     </a>
   </div>
   <p class="note" id="note"></p>
