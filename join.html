@@ -43,8 +43,10 @@
   .steps li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.45; margin: 0 0 14px; }
   .num { flex: 0 0 28px; height: 28px; border-radius: 14px; background: #f0901f; color: #2a0b06;
          font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
-  .badges { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 8px 0 2px; }
-  .badges img { height: 50px; }
+  /* Google Play first, then the App Store, on one line. (A phone shows only
+     its own store anyway.) */
+  .badges { display: flex; gap: 10px; flex-wrap: nowrap; justify-content: center; align-items: center; margin: 8px 0 2px; }
+  .badges img { height: 44px; width: auto; display: block; }
   .open { display: inline-block; background: #f0901f; color: #2a0b06; font-weight: 800; font-size: 18px;
           padding: 14px 30px; border-radius: 30px; text-decoration: none; margin: 4px 0 14px; }
   /* The flow arrow between the two sections: pointing right on a wide
