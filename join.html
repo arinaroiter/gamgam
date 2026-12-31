@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join my Gam Gam game – Backgammon</title>
-<meta name="description" content="You're invited to a backgammon game on Gam Gam. Fair Dice. No Ads. No Coins.">
-<meta property="og:title" content="Join my Gam Gam game 🎲">
+<title>Join my GamGam game – Backgammon</title>
+<meta name="description" content="You're invited to a backgammon game on GamGam. Fair Dice. No Ads. No Coins.">
+<meta property="og:title" content="Join my GamGam game 🎲">
 <meta property="og:description" content="You're invited to a backgammon game. Free on iPhone & Android.">
-<meta property="og:image" content="https://arinaroiter.github.io/gamgam/icon.png">
-<link rel="icon" href="icon.png">
+<meta property="og:image" content="https://arinaroiter.github.io/gamgam/icon.png?v=2">
+<link rel="icon" href="icon.png?v=2">
 <style>
   * { box-sizing: border-box; }
   body {
@@ -97,8 +97,8 @@
 </style>
 </head>
 <body>
-  <img class="icon" src="icon.png" alt="Gam Gam icon">
-  <h1>You're invited to a Gam Gam game! 🎲</h1>
+  <img class="icon" src="icon.png?v=2" alt="GamGam icon">
+  <h1>You're invited to a GamGam game! 🎲</h1>
   <p class="sub">Backgammon · Family &amp; Friends</p>
 
   <!-- With a room code in the link -->
@@ -113,16 +113,16 @@
     <div class="choices">
       <!-- 1. Doesn't have the app yet -->
       <section class="card new">
-        <h2>New to Gam Gam?</h2>
+        <h2>New to GamGam?</h2>
         <p class="lead">Install it for FREE:</p>
         <div class="slot"><div class="badges">
           <a id="google" href="https://play.google.com/store/apps/details?id=com.arinaroiter.backgammon"><img src="badge-google.png" alt="Get it on Google Play"></a>
           <a id="apple" href="https://apps.apple.com/app/id6822952835"><img src="badge-apple.svg" alt="Download on the App Store"></a>
         </div></div>
-        <!-- What makes Gam Gam different: the slogan, as on the reel cover. -->
+        <!-- What makes GamGam different: the slogan, as on the reel cover. -->
         <p class="slogan">Fair Dice. No Ads. No Coins.</p>
         <!-- Pro, as on the reel cover: the Pro logo and one line. -->
-        <div class="pro"><img src="pro-icon.png" alt="Gam Gam PRO"><span>Upgrade to <b>PRO</b> inside the app</span></div>
+        <div class="pro"><img src="pro-icon.png?v=2" alt="GamGam PRO"><span>Upgrade to <b>PRO</b> inside the app</span></div>
       </section>
 
       <!-- The flow: from "new" to "installed", like an arrow in a diagram. -->
@@ -134,10 +134,10 @@
 
       <!-- 2. Already has the app -->
       <section class="card" id="installed">
-        <h2>Already have Gam Gam?</h2>
+        <h2>Already have GamGam?</h2>
         <p class="lead">Join the game room:</p>
         <div class="slot"><a class="open" id="open" href="#">Open the game room</a></div>
-        <p class="or"><b>Didn't go straight into the game?</b> In Gam Gam, tap <b>Play Online</b> → <b>Join room</b> and enter <b id="code3"></b>.</p>
+        <p class="or"><b>Didn't go straight into the game?</b> In GamGam, tap <b>Play Online</b> → <b>Join room</b> and enter <b id="code3"></b>.</p>
       </section>
     </div>
   </div>
@@ -146,7 +146,7 @@
   <div id="noRoom" class="hidden" style="display:flex;flex-direction:column;align-items:center">
     <p class="missing">
       This invite has no room code. Ask your friend to send the invite again,
-      or get Gam Gam and play together:
+      or get GamGam and play together:
     </p>
     <div class="badges">
       <a id="google2" href="https://play.google.com/store/apps/details?id=com.arinaroiter.backgammon"><img src="badge-google.png" alt="Get it on Google Play"></a>
@@ -176,7 +176,7 @@
       // by itself; an older one simply opens -- no error screen.
       var appLink = "backgammon:///?joinRoom=" + encodeURIComponent(room);
       document.getElementById("open").href = appLink;
-      document.title = "Join my Gam Gam game · Room " + room;
+      document.title = "Join my GamGam game · Room " + room;
 
       var copyBtn = document.getElementById("copy");
       copyBtn.addEventListener("click", function () {
